@@ -33,7 +33,7 @@ instrumentation_tests_task:
   assemble_script:
     ./gradlew :app:assembleRelease :contacts:assembleRelease assembleAndroidTest
   install_app_script:
-    timeout 180s bash -c 'while [[ -z $(adb shell mount | grep "/system " | grep "(rw,") ]]; do sleep 1; done;';
+    timeout 180s bash -c 'while [[ -z $(adb shell mount | grep "/system_ext " | grep "(rw,") ]]; do sleep 1; done;';
     adb wait-for-device shell 'while [[ -z $(getprop sys.boot_completed) ]]; do sleep 1; done;';
 
     adb shell mkdir -p /sdcard/seedvault_baseline;
