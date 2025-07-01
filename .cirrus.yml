@@ -42,12 +42,12 @@ instrumentation_tests_task:
 
     adb shell mkdir -p /system_ext/priv-app/Seedvault;
     adb push app/build/outputs/apk/release/app-release.apk /system_ext/priv-app/Seedvault/Seedvault.apk;
-    adb push permissions_com.stevesoltys.seedvault.xml /system/etc/permissions/privapp-permissions-seedvault.xml;
-    adb push allowlist_com.stevesoltys.seedvault.xml /system/etc/sysconfig/allowlist-seedvault.xml;
+    adb push permissions_com.stevesoltys.seedvault.xml /system_ext/etc/permissions/privapp-permissions-seedvault.xml;
+    adb push allowlist_com.stevesoltys.seedvault.xml /system_ext/etc/sysconfig/allowlist-seedvault.xml;
 
     adb shell mkdir -p /system_ext/priv-app/ContactsBackup;
     adb push contactsbackup/build/outputs/apk/release/contactsbackup-release.apk /system_ext/priv-app/ContactsBackup/contactsbackup.apk;
-    adb push contactsbackup/default-permissions_org.calyxos.backup.contacts.xml /system/etc/default-permissions/default-permissions_org.calyxos.backup.contacts.xml;
+    adb push contactsbackup/default-permissions_org.calyxos.backup.contacts.xml /system_ext/etc/default-permissions/default-permissions_org.calyxos.backup.contacts.xml;
 
     adb shell bmgr enable true;
     adb reboot;
